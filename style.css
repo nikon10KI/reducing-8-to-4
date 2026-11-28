@@ -1,0 +1,275 @@
+/* Сброс стилей */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Темно-зеленый мраморный фон (имитация презентации) */
+  background-color: #1e2f26;
+  background-image:
+    radial-gradient(circle at 20% 30%, #24352b 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, #24352b 0%, transparent 40%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+  color: #f4ecd8;
+  /* Основной шрифт - Agency FB, запасные без засечек */
+  font-family: "Agency FB", "Arial Narrow", Arial, Tahoma, sans-serif;
+  line-height: 1.7; /* Удобно для чтения */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(26, 40, 33, 0.9);
+  border: 1px solid rgba(200, 181, 139, 0.2);
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Декоративные золотые полоски по бокам */
+.container::before,
+.container::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: #c8b58b;
+  top: 20px;
+  opacity: 0.3;
+}
+.container::before {
+  left: 20px;
+  box-shadow:
+    5px 0 0 #c8b58b,
+    10px 0 0 #c8b58b;
+}
+.container::after {
+  right: 20px;
+  box-shadow:
+    -5px 0 0 #c8b58b,
+    -10px 0 0 #c8b58b;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #c8b58b;
+  padding-bottom: 30px;
+}
+
+header h1 {
+  /* Шрифт заголовка - Broadway, запасные без засечек */
+  font-family: "Broadway", "Arial Black", Arial, sans-serif;
+  font-size: 2.8rem;
+  color: #c8b58b;
+  margin-bottom: 10px;
+}
+
+header h2 {
+  font-family: "Agency FB", "Arial Narrow", Arial, Tahoma, sans-serif;
+  font-weight: 300;
+  font-size: 1.2rem;
+  color: #d1c8b4;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+article p {
+  margin-bottom: 20px;
+  font-size: 1.22rem;
+}
+
+.highlight {
+  color: #c8b58b;
+  font-weight: 500;
+}
+
+h3 {
+  /* Заменили Playfair Display на Broadway */
+  font-family: "Broadway", "Arial Black", Arial, sans-serif;
+  color: #c8b58b;
+  font-size: 1.6rem;
+  margin: 30px 0 15px 0;
+  border-bottom: 1px solid rgba(200, 181, 139, 0.3);
+  padding-bottom: 5px;
+}
+
+/* --- Блок Инфографики --- */
+.infographic {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(200, 181, 139, 0.2);
+  border-radius: 8px;
+  padding: 25px;
+  margin: 30px 0;
+}
+
+.chart-title {
+  text-align: center;
+  color: #d1c8b4;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bar-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.bar-label {
+  width: 80px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.bar-track {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.05);
+  height: 30px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #292619;
+}
+
+.bar-yes {
+  background-color: #c8b58b;
+  width: 80%;
+}
+.bar-unsure {
+  background-color: #8a7c60;
+  width: 20%;
+  color: #000000c9;
+}
+.bar-no {
+  background-color: transparent;
+  width: 0%;
+  color: #ffffff;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  background: rgba(200, 181, 139, 0.05);
+  border-left: 3px solid #c8b58b;
+  padding: 15px;
+  border-radius: 0 4px 4px 0;
+}
+
+.stat-card strong {
+  display: block;
+  color: #c8b58b;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  /* Добавил сюда Broadway для красоты, как в презентации */
+  font-family: "Broadway", "Arial Black", Arial, sans-serif;
+}
+
+/* --- Блок Советов --- */
+.tips-list {
+  list-style: none;
+  counter-reset: custom-counter;
+  margin-top: 20px;
+}
+
+.tips-list li {
+  counter-increment: custom-counter;
+  margin-bottom: 15px;
+  padding: 15px 15px 15px 60px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  border: 1px solid rgba(200, 181, 139, 0.1);
+}
+
+.tips-list li::before {
+  content: counter(custom-counter);
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  background: #c8b58b;
+  color: #111;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  /* Добавил Broadway для цифр */
+  font-family: "Broadway", "Arial Black", Arial, sans-serif;
+}
+
+.tips-list li strong {
+  color: #e5d7b8;
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(200, 181, 139, 0.2);
+  /* Заменили Playfair Display на Broadway */
+  font-family: "Broadway", "Arial Black", Arial, sans-serif;
+  color: #c8b58b;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+/* --- Адаптив под телефон --- */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  header h2 {
+    font-size: 0.9rem;
+  }
+  .container::before,
+  .container::after {
+    display: none;
+  }
+  .bar-label {
+    width: 60px;
+    font-size: 0.8rem;
+  }
+  .tips-list li {
+    padding: 10px 10px 10px 50px;
+  }
+  .tips-list li::before {
+    left: 10px;
+    width: 25px;
+    height: 25px;
+  }
+}
